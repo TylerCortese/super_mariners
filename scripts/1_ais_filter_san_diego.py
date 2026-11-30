@@ -10,9 +10,9 @@ import subprocess
 import pandas as pd
 import requests
 
-!pip install -q geopandas shapely
+#!pip install -q geopandas shapely
 
-PROJECT_ROOT = Path("/content/super_mariners-main")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 OUTPUT_FILE = PROJECT_ROOT / "data" / "processed" / "san_diego_ais.csv"
 TEMP_DIR = PROJECT_ROOT / "data" / "temp"
 TEMP_DIR.mkdir(parents=True, exist_ok=True)
