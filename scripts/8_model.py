@@ -9,7 +9,7 @@ from sklearn.model_selection import train_test_split, StratifiedKFold, cross_val
 from sklearn.ensemble import RandomForestClassifier
 from sklearn.metrics import classification_report, ConfusionMatrixDisplay
 
-PROJECT_ROOT = Path("/content/super_mariners-main")
+PROJECT_ROOT = Path(__file__).resolve().parent.parent
 INPUT_FILE = PROJECT_ROOT / "data" / "processed" / "san_diego_30min_features.csv"
 OUTPUT_DIR = PROJECT_ROOT / "data" / "processed"
 
