@@ -17,7 +17,7 @@ OUTPUT_FILE = (WEATHER_DIR / "ndbc_weather.csv")
 # SETTINGS
 # Match this range to the AIS range. These can span months and years.
 START_DATE = pd.Timestamp("2020-01-01", tz="UTC")
-END_DATE = pd.Timestamp("2020-01-31 23:59:59", tz="UTC")
+END_DATE = pd.Timestamp("2020-03-31 23:59:59", tz="UTC")
 YEARS = list(range(START_DATE.year, END_DATE.year + 1))
 
 # WEATHER STATIONS
