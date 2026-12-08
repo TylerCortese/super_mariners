@@ -1,17 +1,3 @@
-import ast
-import os
-import shutil
-import sys
-import urllib.request
-import zipfile
-from pathlib import Path
-
-import folium
-import streamlit as st
-from folium.plugins import Fullscreen
-from streamlit_folium import st_folium
-
-RELEASE_URL = "https://github.com/gliao6578/super_mariners/releases/download/V_1.0/super_mariners_FINAL_Everything.zip"
 APP_DIR = Path(__file__).resolve().parent
 DATA_CACHE_DIR = Path("/tmp/bundle_cache")
 
@@ -24,14 +10,13 @@ def fetch_release_bundle() -> Path:
             shutil.rmtree(DATA_CACHE_DIR)
         DATA_CACHE_DIR.mkdir(parents=True, exist_ok=True)
 
-        zip_file = APP_DIR / "super_mariners_FINAL_Everything.zip"
+        zip_file = Path("/tmp/super_mariners_FINAL_Everything.zip")
         with st.spinner("Downloading San Diego maritime dataset (first startup only)..."):
             urllib.request.urlretrieve(RELEASE_URL, zip_file)
             with zipfile.ZipFile(zip_file, "r") as archive:
                 archive.extractall(DATA_CACHE_DIR)
             zip_file.unlink(missing_ok=True)
 
-        # Update any leftover /content/san_diego_5min_features paths in extracted helper scripts
         five_min_csv = next(DATA_CACHE_DIR.rglob("san_diego_5min_refined_openwater_anomalies.csv"), None)
         if five_min_csv is not None:
             actual_5min_dir = five_min_csv.parent.as_posix()
