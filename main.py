@@ -13,7 +13,7 @@ from streamlit_folium import st_folium
 
 RELEASE_URL = "https://github.com/gliao6578/super_mariners/releases/download/V_1.0/super_mariners_FINAL_Everything.zip"
 APP_DIR = Path(__file__).resolve().parent
-DATA_CACHE_DIR = APP_DIR / "bundle_cache"
+DATA_CACHE_DIR = Path("/tmp/bundle_cache")
 
 
 @st.cache_resource
